@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+pymupdf
+rapidfuzz
+anthropic
+python-multipart
+reportlab
+pillow
+pytest
+openai

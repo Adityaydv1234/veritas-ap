@@ -1,0 +1,819 @@
+{
+  "prior": [
+    {
+      "id": "INV-BR-221",
+      "file": "prior/INV-BR-221.pdf",
+      "sha256": "9444f14e69778a54ddcdc44a4ad4453938bfe7b4775131fe45a46e18deeedf6a",
+      "spec": {
+        "vendor": "V001",
+        "number": "INV-BR-221",
+        "date": "2026-10-15",
+        "po": "PO-1002",
+        "lines": [
+          [
+            "BRK-50",
+            "Steel Mounting Bracket",
+            50,
+            "1000"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "50000",
+        "tax_amount": "9000.00",
+        "total": "59000.00"
+      }
+    },
+    {
+      "id": "INV-DF-0310",
+      "file": "prior/INV-DF-0310.pdf",
+      "sha256": "0dfdefe2cc561032f464d3f7adbc61e315abc829d9d651f1df702f65a0e6ae40",
+      "spec": {
+        "vendor": "V008",
+        "number": "INV-DF-0310",
+        "date": "2026-10-12",
+        "po": "PO-1009",
+        "lines": [
+          [
+            "BLT-M12",
+            "Hex Bolt M12 x 50",
+            200,
+            "18"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "3600",
+        "tax_amount": "648.00",
+        "total": "4248.00"
+      }
+    },
+    {
+      "id": "INV-0042",
+      "file": "prior/INV-0042.pdf",
+      "sha256": "6083826309147ca016160126ebd3daf6ed62564e5376e156d99e7dd52366eeca",
+      "spec": {
+        "vendor": "V007",
+        "number": "INV-0042",
+        "date": "2026-10-20",
+        "po": "PO-1008",
+        "lines": [
+          [
+            "CTB-50",
+            "Centrifuge Tube 50ml",
+            400,
+            "35"
+          ],
+          [
+            "PTT-200",
+            "Pipette Tips 200ul",
+            800,
+            "6"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "18800",
+        "tax_amount": "3384.00",
+        "total": "22184.00"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "F01",
+      "file": "invoices/F01.pdf",
+      "scenario": "Happy path: full clean invoice",
+      "expected_status": "APPROVED",
+      "expected_rules": [],
+      "sha256": "af8174d1d8744fef8d3eac69b1baf1dec28f6562af106d9256819e0970268647",
+      "truth": {
+        "vendor": "V003",
+        "number": "INV-NX-7781",
+        "date": "2026-10-28",
+        "po": "PO-1003",
+        "lines": [
+          [
+            "CHR-ERG",
+            "Ergonomic Office Chair",
+            20,
+            "6500"
+          ],
+          [
+            "DSK-ST",
+            "Height Adjustable Standing Desk",
+            10,
+            "18000"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "310000",
+        "tax_amount": "55800.00",
+        "total": "365800.00"
+      }
+    },
+    {
+      "id": "F02",
+      "file": "invoices/F02.pdf",
+      "scenario": "Legitimate partial billing against a shared PO",
+      "expected_status": "APPROVED",
+      "expected_rules": [],
+      "sha256": "52493024d2beaa9221f68ac1938759de44379d7966491ae06567d01b7f9a6207",
+      "truth": {
+        "vendor": "V008",
+        "number": "INV-DF-0344",
+        "date": "2026-11-02",
+        "po": "PO-1009",
+        "lines": [
+          [
+            "BLT-M12",
+            "Hex Bolt M12 x 50",
+            300,
+            "18"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "5400",
+        "tax_amount": "972.00",
+        "total": "6372.00"
+      }
+    },
+    {
+      "id": "F03",
+      "file": "invoices/F03.pdf",
+      "scenario": "Tax-inclusive prices + vendor alias on invoice",
+      "expected_status": "APPROVED",
+      "expected_rules": [
+        "VENDOR_002"
+      ],
+      "sha256": "265ef741a48fa29cc95521ae405388b87807c351fbafec35966e01d3b892c4fd",
+      "truth": {
+        "vendor": "V001",
+        "number": "AC/26/1187",
+        "date": "2026-11-03",
+        "po": "PO-1011",
+        "lines": [
+          [
+            null,
+            "Steel Plate 10mm",
+            40,
+            "3776"
+          ]
+        ],
+        "layout": "C",
+        "tax": "embedded",
+        "name": "ACME Inds",
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "embedded",
+        "net": "128000.00",
+        "tax_amount": "23040.00",
+        "total": "151040"
+      }
+    },
+    {
+      "id": "F04",
+      "file": "invoices/F04.pdf",
+      "scenario": "CASE D: unit prices swapped, invoice total unchanged",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "ITEM_005"
+      ],
+      "sha256": "289648990b9083973028cc11feec22cad069fdb1192933cd559f68b779ae5dd4",
+      "truth": {
+        "vendor": "V002",
+        "number": "INV-BP-5521",
+        "date": "2026-11-01",
+        "po": "PO-1001",
+        "lines": [
+          [
+            "PMP-100",
+            "Industrial Water Pump",
+            4,
+            "8500"
+          ],
+          [
+            "VLV-200",
+            "Gate Valve 2 inch",
+            10,
+            "2300"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "57000",
+        "tax_amount": "10260.00",
+        "total": "67260.00"
+      }
+    },
+    {
+      "id": "F05",
+      "file": "invoices/F05.pdf",
+      "scenario": "CASE B: bank account differs from vendor master",
+      "expected_status": "BLOCKED",
+      "expected_rules": [
+        "BANK_001"
+      ],
+      "sha256": "847b1cf22c40f4eeff422973bea1b2adeb900d9c0b54554d5899c4cabb1003b5",
+      "truth": {
+        "vendor": "V004",
+        "number": "INV-SP-3309",
+        "date": "2026-11-04",
+        "po": "PO-1004",
+        "lines": [
+          [
+            "BOX-L",
+            "Corrugated Shipping Box Large",
+            2000,
+            "12"
+          ],
+          [
+            "TPE-48",
+            "Packing Tape 48mm",
+            100,
+            "45"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": "UTIB0002233 / 917099988877665",
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "28500",
+        "tax_amount": "5130.00",
+        "total": "33630.00"
+      }
+    },
+    {
+      "id": "F06",
+      "file": "invoices/F06.pdf",
+      "scenario": "CASE C: cumulative billing exceeds goods received (three-way)",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "GRN_001"
+      ],
+      "sha256": "2ef5ad26374c544c5001687cc3b60db71a6081638180848d681a8fe174fb9491",
+      "truth": {
+        "vendor": "V001",
+        "number": "INV-AC-9020",
+        "date": "2026-11-05",
+        "po": "PO-1002",
+        "lines": [
+          [
+            "BRK-50",
+            "Steel Mounting Bracket",
+            30,
+            "1000"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "30000",
+        "tax_amount": "5400.00",
+        "total": "35400.00"
+      }
+    },
+    {
+      "id": "F07",
+      "file": "invoices/F07.pdf",
+      "scenario": "CASE A: scanned invoice, no PO number, two plausible POs",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "MATCH_007"
+      ],
+      "sha256": "dcbb2f90e666f1e9e964ee9ef9f24df1c30c0c47da543e7e8d9ddf2368ebcb29",
+      "truth": {
+        "vendor": "V005",
+        "number": "KE-2026-0455",
+        "date": "2026-11-06",
+        "po": null,
+        "lines": [
+          [
+            null,
+            "LED Panel Light 40W",
+            120,
+            "850"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": true,
+        "tax_mode": "separate",
+        "net": "102000",
+        "tax_amount": "18360.00",
+        "total": "120360.00"
+      }
+    },
+    {
+      "id": "F08",
+      "file": "invoices/F08.pdf",
+      "scenario": "Reformatted duplicate (INV 0042, new layout, new PDF)",
+      "expected_status": "BLOCKED",
+      "expected_rules": [
+        "DUP_003"
+      ],
+      "sha256": "229cef8d62df1fd5065bb648ba05034e4a22a94d657cc616266780ccd151ec0d",
+      "truth": {
+        "vendor": "V007",
+        "number": "INV 0042",
+        "date": "2026-10-20",
+        "po": "PO-1008",
+        "lines": [
+          [
+            "CTB-50",
+            "Centrifuge Tube 50ml",
+            400,
+            "35"
+          ],
+          [
+            "PTT-200",
+            "Pipette Tips 200ul",
+            800,
+            "6"
+          ]
+        ],
+        "layout": "C",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "18800",
+        "tax_amount": "3384.00",
+        "total": "22184.00"
+      }
+    },
+    {
+      "id": "F09",
+      "file": "invoices/F09.pdf",
+      "scenario": "Exact PDF re-upload of an already processed invoice",
+      "expected_status": "BLOCKED",
+      "expected_rules": [
+        "DUP_001"
+      ],
+      "sha256": "6083826309147ca016160126ebd3daf6ed62564e5376e156d99e7dd52366eeca",
+      "truth": null
+    },
+    {
+      "id": "F10",
+      "file": "invoices/F10.pdf",
+      "scenario": "Vendor not approved",
+      "expected_status": "BLOCKED",
+      "expected_rules": [
+        "VENDOR_001"
+      ],
+      "sha256": "e10276482df811c34bedda094388cd941e9646751b709f37682343d61300db62",
+      "truth": {
+        "vendor": "V009",
+        "number": "INV-ZT-101",
+        "date": "2026-11-02",
+        "po": "PO-1010",
+        "lines": [
+          [
+            "CBL-TIE",
+            "Cable Ties 200mm",
+            1000,
+            "4"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "4000",
+        "tax_amount": "720.00",
+        "total": "4720.00"
+      }
+    },
+    {
+      "id": "F11",
+      "file": "invoices/F11.pdf",
+      "scenario": "Invoice number missing",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "DOC_006"
+      ],
+      "sha256": "84c01a507e899d9bf997fde4eaa32b90f75f3aa818b0a2fa14accc5f5ce069fe",
+      "truth": {
+        "vendor": "V003",
+        "number": null,
+        "date": "2026-10-29",
+        "po": "PO-1003",
+        "lines": [
+          [
+            "CHR-ERG",
+            "Ergonomic Office Chair",
+            10,
+            "6500"
+          ]
+        ],
+        "layout": "C",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "65000",
+        "tax_amount": "11700.00",
+        "total": "76700.00"
+      }
+    },
+    {
+      "id": "F12",
+      "file": "invoices/F12.pdf",
+      "scenario": "Printed total does not equal lines plus tax",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "TAX_004"
+      ],
+      "sha256": "2e76849c6f7b075624fbcfa4c19e37492b868a83e0480831c6776ae7bc6fb2f6",
+      "truth": {
+        "vendor": "V003",
+        "number": "INV-NX-7790",
+        "date": "2026-10-30",
+        "po": "PO-1003",
+        "lines": [
+          [
+            "CHR-ERG",
+            "Ergonomic Office Chair",
+            10,
+            "6500"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": "78000",
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "65000",
+        "tax_amount": "11700.00",
+        "total": "78000"
+      }
+    },
+    {
+      "id": "F13",
+      "file": "invoices/F13.pdf",
+      "scenario": "Price variance inside tolerance (1.5%)",
+      "expected_status": "APPROVED",
+      "expected_rules": [],
+      "sha256": "5308dd5b37c336fc0a6d7140b959698b458a0e9b5b87a77ea12cdce8d802fc1a",
+      "truth": {
+        "vendor": "V002",
+        "number": "INV-BP-5530",
+        "date": "2026-11-02",
+        "po": "PO-1001",
+        "lines": [
+          [
+            "PMP-100",
+            "Industrial Water Pump",
+            4,
+            "8120"
+          ],
+          [
+            "VLV-200",
+            "Gate Valve 2 inch",
+            10,
+            "2500"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "57480",
+        "tax_amount": "10346.40",
+        "total": "67826.40"
+      }
+    },
+    {
+      "id": "F14",
+      "file": "invoices/F14.pdf",
+      "scenario": "Price variance outside tolerance (6%)",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "ITEM_005"
+      ],
+      "sha256": "d97b8d9d4f919029f06e757184bd0354c6c588eab9e50ad977d8ffbba106d693",
+      "truth": {
+        "vendor": "V002",
+        "number": "INV-BP-5531",
+        "date": "2026-11-02",
+        "po": "PO-1001",
+        "lines": [
+          [
+            "PMP-100",
+            "Industrial Water Pump",
+            4,
+            "8480"
+          ],
+          [
+            "VLV-200",
+            "Gate Valve 2 inch",
+            10,
+            "2500"
+          ]
+        ],
+        "layout": "C",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "58920",
+        "tax_amount": "10605.60",
+        "total": "69525.60"
+      }
+    },
+    {
+      "id": "F15",
+      "file": "invoices/F15.pdf",
+      "scenario": "Invoice dated before the PO",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "DATE_008"
+      ],
+      "sha256": "eaa35328362d6a94974cfb126952601a179573cf9b8ed6f05b19dcaae40ea1fa",
+      "truth": {
+        "vendor": "V003",
+        "number": "INV-NX-7795",
+        "date": "2026-09-20",
+        "po": "PO-1003",
+        "lines": [
+          [
+            "CHR-ERG",
+            "Ergonomic Office Chair",
+            10,
+            "6500"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "65000",
+        "tax_amount": "11700.00",
+        "total": "76700.00"
+      }
+    },
+    {
+      "id": "F16",
+      "file": "invoices/F16.pdf",
+      "scenario": "Billed quantity exceeds ordered quantity",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "PO_002",
+        "GRN_001"
+      ],
+      "sha256": "d4c90c39b562dc27f30f136c9ff620f164d9ff2f206e580e49f5d77c0dde9a2c",
+      "truth": {
+        "vendor": "V001",
+        "number": "AC/26/1190",
+        "date": "2026-11-04",
+        "po": "PO-1011",
+        "lines": [
+          [
+            "PLT-10",
+            "Steel Plate 10mm",
+            45,
+            "3200"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "144000",
+        "tax_amount": "25920.00",
+        "total": "169920.00"
+      }
+    },
+    {
+      "id": "F17",
+      "file": "invoices/F17.pdf",
+      "scenario": "Invoice currency differs from PO",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "CURR_009"
+      ],
+      "sha256": "a8940a29ecdfe8452963edfadd8f8b6fe82a6d61c850688cb79eb258409f2e42",
+      "truth": {
+        "vendor": "V002",
+        "number": "INV-BP-5540",
+        "date": "2026-11-02",
+        "po": "PO-1001",
+        "lines": [
+          [
+            "VLV-200",
+            "Gate Valve 2 inch",
+            10,
+            "30"
+          ]
+        ],
+        "layout": "A",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "USD",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "300",
+        "tax_amount": "54.00",
+        "total": "354.00"
+      }
+    },
+    {
+      "id": "F18",
+      "file": "invoices/F18.pdf",
+      "scenario": "Invoice bills an item that is not on the PO",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "ITEM_006"
+      ],
+      "sha256": "99c91aee0279bbe1cf299584a2504b36013285b7c99c1e9624ffb786013f5a7e",
+      "truth": {
+        "vendor": "V004",
+        "number": "INV-SP-3320",
+        "date": "2026-11-04",
+        "po": "PO-1004",
+        "lines": [
+          [
+            "BOX-L",
+            "Corrugated Shipping Box Large",
+            1000,
+            "12"
+          ],
+          [
+            null,
+            "Pallet Wrap Stretch Film",
+            40,
+            "350"
+          ]
+        ],
+        "layout": "C",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "26000",
+        "tax_amount": "4680.00",
+        "total": "30680.00"
+      }
+    },
+    {
+      "id": "F19",
+      "file": "invoices/F19.pdf",
+      "scenario": "PO reference mistyped; inferred from line items",
+      "expected_status": "REVIEW",
+      "expected_rules": [
+        "MATCH_008"
+      ],
+      "sha256": "08a03f64d5e0e93abdf066d80ef885e6fb14d6e5893e1a5f83ea8b62401f6de0",
+      "truth": {
+        "vendor": "V003",
+        "number": "INV-NX-7801",
+        "date": "2026-10-31",
+        "po": "PO-1O03",
+        "lines": [
+          [
+            "DSK-ST",
+            "Height Adjustable Standing Desk",
+            5,
+            "18000"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "90000",
+        "tax_amount": "16200.00",
+        "total": "106200.00"
+      }
+    },
+    {
+      "id": "F20",
+      "file": "invoices/F20.pdf",
+      "scenario": "Final invoice that legitimately completes a PO",
+      "expected_status": "APPROVED",
+      "expected_rules": [],
+      "sha256": "1da0a06558609b9805bc868aac39fbd62f8ea7fa243b2ad414dafe22f113240e",
+      "truth": {
+        "vendor": "V007",
+        "number": "INV-HL-0107",
+        "date": "2026-11-05",
+        "po": "PO-1008",
+        "lines": [
+          [
+            "CTB-50",
+            "Centrifuge Tube 50ml",
+            600,
+            "35"
+          ],
+          [
+            "PTT-200",
+            "Pipette Tips 200ul",
+            1200,
+            "6"
+          ]
+        ],
+        "layout": "B",
+        "tax": "separate",
+        "name": null,
+        "bank": null,
+        "currency": "INR",
+        "declared_total": null,
+        "scan": false,
+        "tax_mode": "separate",
+        "net": "28200",
+        "tax_amount": "5076.00",
+        "total": "33276.00"
+      }
+    }
+  ]
+}
